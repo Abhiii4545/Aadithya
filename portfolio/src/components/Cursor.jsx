@@ -18,16 +18,28 @@ export default function Cursor() {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
     document.documentElement.classList.add('has-custom-cursor')
 
+    let scheduled = false
+    let lastTarget = null
     const move = (e) => {
       x.set(e.clientX)
       y.set(e.clientY)
-      const t = e.target
-      const labelEl = t.closest?.('[data-cursor]')
-      const interactive = t.closest?.('a, button, [data-hover]')
-      setLabel(labelEl ? labelEl.getAttribute('data-cursor') : '')
-      setHover(!!interactive || !!labelEl)
+      lastTarget = e.target
+      // throttle the (relatively expensive) DOM lookup to one per frame
+      if (scheduled) return
+      scheduled = true
+      requestAnimationFrame(() => {
+        scheduled = false
+        const t = lastTarget
+        const labelEl = t?.closest?.('[data-cursor]')
+        const interactive = t?.closest?.('a, button, [data-hover]')
+        const nextLabel = labelEl ? labelEl.getAttribute('data-cursor') : ''
+        const nextHover = !!interactive || !!labelEl
+        // only re-render when something actually changed
+        setLabel((p) => (p === nextLabel ? p : nextLabel))
+        setHover((p) => (p === nextHover ? p : nextHover))
+      })
     }
-    window.addEventListener('mousemove', move)
+    window.addEventListener('mousemove', move, { passive: true })
     return () => {
       window.removeEventListener('mousemove', move)
       document.documentElement.classList.remove('has-custom-cursor')

@@ -4,6 +4,42 @@
 
 :root {
   color-scheme: light;
+  /* Light gold theme */
+  --c-bg: 250 247 239;
+  --c-bg-soft: 243 238 225;
+  --c-bg-card: 255 255 255;
+  --c-bg-elevated: 255 255 255;
+  --c-line: rgba(66, 52, 18, 0.1);
+  --c-ink: 33 29 21;
+  --c-ink-soft: 106 99 85;
+  --c-ink-faint: 155 148 132;
+  --c-accent: 234 179 8;
+  --c-accent-soft: 161 98 7;
+  --c-accent-deep: 133 77 14;
+  --c-accent-alt: 234 88 12;
+  --c-accent-altdeep: 154 52 18;
+  --stroke: rgba(66, 52, 18, 0.22);
+}
+
+/* OG — cinematic crimson & gold, dark. Scoped to a wrapper. */
+.og {
+  color-scheme: dark;
+  --c-bg: 11 5 7;
+  --c-bg-soft: 22 10 13;
+  --c-bg-card: 28 13 16;
+  --c-bg-elevated: 36 16 20;
+  --c-line: rgba(255, 110, 90, 0.16);
+  --c-ink: 246 234 234;
+  --c-ink-soft: 197 168 170;
+  --c-ink-faint: 140 106 108;
+  --c-accent: 225 29 41;
+  --c-accent-soft: 248 113 113;
+  --c-accent-deep: 239 68 68;
+  --c-accent-alt: 245 196 81;
+  --c-accent-altdeep: 212 160 23;
+  --stroke: rgba(255, 120, 100, 0.35);
+  background-color: rgb(var(--c-bg));
+  color: rgb(var(--c-ink));
 }
 
 * {
@@ -13,7 +49,7 @@
 
 html,
 body {
-  background: #f6f7f9;
+  background: rgb(var(--c-bg));
 }
 
 body {
@@ -55,15 +91,15 @@ body {
     @apply font-display font-medium tracking-[-0.02em] leading-[0.98];
   }
 
-  /* Liquid Glass — translucent body, specular highlight, layered inner light */
+  /* Liquid Glass — translucent body, specular highlight, layered inner light.
+     No backdrop-filter here: with dozens of cards it tanked scroll perf, so
+     the glass look comes from a translucent gradient + specular + shadow. */
   .card,
   .glass {
     position: relative;
     border-radius: 1.35rem;
     border: 1px solid rgba(255, 255, 255, 0.6);
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.3) 100%);
-    -webkit-backdrop-filter: blur(18px) saturate(185%);
-    backdrop-filter: blur(18px) saturate(185%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.62) 100%);
     box-shadow:
       inset 0 1px 1px rgba(255, 255, 255, 0.95),
       inset 0 -8px 22px rgba(255, 255, 255, 0.14),
@@ -88,10 +124,8 @@ body {
   }
   .btn-ghost {
     @apply btn text-ink;
-    border: 1px solid rgba(255, 255, 255, 0.62);
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.32));
-    -webkit-backdrop-filter: blur(12px) saturate(170%);
-    backdrop-filter: blur(12px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.6));
     box-shadow:
       inset 0 1px 1px rgba(255, 255, 255, 0.95),
       0 6px 20px -8px rgba(66, 52, 18, 0.2);
@@ -104,12 +138,10 @@ body {
       0 12px 28px -10px rgba(66, 52, 18, 0.3);
   }
 
-  /* Liquid-glass pill for chips / tags */
+  /* Chip / tag — solid translucent (no backdrop-filter, for scroll perf) */
   .chip {
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.26));
-    -webkit-backdrop-filter: blur(9px) saturate(160%);
-    backdrop-filter: blur(9px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.72);
     box-shadow:
       inset 0 1px 1px rgba(255, 255, 255, 0.9),
       0 2px 8px -3px rgba(66, 52, 18, 0.16);
@@ -166,6 +198,63 @@ body {
   .preserve-3d {
     transform-style: preserve-3d;
   }
+}
+
+/* ── OG scope: re-skin the glass components for the dark crimson theme ── */
+.og ::selection {
+  background: rgba(225, 29, 41, 0.36);
+  color: #fff;
+}
+.og .card,
+.og .glass {
+  border-color: rgba(255, 95, 75, 0.16);
+  background: linear-gradient(135deg, rgba(44, 16, 19, 0.92), rgba(26, 11, 13, 0.85));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 135, 120, 0.14),
+    inset 0 -8px 22px rgba(0, 0, 0, 0.35),
+    0 24px 60px -24px rgba(0, 0, 0, 0.85);
+}
+.og .card::before,
+.og .glass::before {
+  background: radial-gradient(140% 90% at 15% -20%, rgba(255, 95, 75, 0.18), rgba(255, 95, 75, 0) 50%);
+  opacity: 1;
+}
+.og .chip {
+  border-color: rgba(255, 105, 85, 0.22);
+  background: rgba(72, 20, 22, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 135, 120, 0.12),
+    0 2px 8px -3px rgba(0, 0, 0, 0.6);
+}
+.og .btn-ghost {
+  border-color: rgba(255, 105, 85, 0.3);
+  background: rgba(72, 20, 22, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 135, 120, 0.14),
+    0 6px 20px -8px rgba(0, 0, 0, 0.6);
+}
+.og .btn-ghost:hover {
+  border-color: rgba(255, 130, 110, 0.55);
+  background: rgba(92, 26, 28, 0.6);
+}
+.og .btn-primary {
+  background: linear-gradient(135deg, #e11d29, #b21620);
+  color: #fff;
+  box-shadow: 0 12px 34px -12px rgba(225, 29, 41, 0.65);
+}
+.og .btn-primary:hover {
+  background: linear-gradient(135deg, #f0212f, #c81824);
+}
+/* Cinematic uppercase poster headings for the OG section titles */
+.og h2 {
+  font-family: 'Anton', 'Space Grotesk', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  font-weight: 400;
+}
+.og .eyebrow {
+  color: rgb(var(--c-accent-soft));
+  letter-spacing: 0.26em;
 }
 
 /* Respect reduced-motion */

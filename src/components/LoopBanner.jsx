@@ -23,7 +23,7 @@ export default function LoopBanner({ items, href, reverse = false, className = '
                 className={`font-display text-4xl font-semibold uppercase tracking-tight sm:text-6xl md:text-7xl ${
                   i % 2 === 0
                     ? 'text-ink transition-colors group-hover:text-accent-soft'
-                    : 'text-transparent [-webkit-text-stroke:1px_rgba(15,23,42,0.22)]'
+                    : 'text-transparent [-webkit-text-stroke:1px_var(--stroke)]'
                 }`}
               >
                 {it}

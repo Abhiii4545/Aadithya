@@ -84,7 +84,7 @@ function StackingCard({ p, i, total, progress }) {
         onMouseLeave={onLeave}
         data-cursor={p.link ? 'View project' : 'View'}
         style={{ scale, top: `calc(-8vh + ${i * 24}px)` }}
-        className="relative w-full origin-top overflow-hidden rounded-[1.75rem] border border-white/60 bg-bg-card/55 p-6 shadow-[0_30px_70px_-30px_rgba(66,52,18,0.3)] backdrop-blur-xl backdrop-saturate-150 sm:p-9"
+        className="relative w-full origin-top overflow-hidden rounded-[1.75rem] border border-white/60 bg-bg-card/95 p-6 shadow-[0_30px_70px_-30px_rgba(66,52,18,0.3)] sm:p-9"
       >
         <motion.div className="pointer-events-none absolute inset-0" style={{ background: spotlight }} />
 

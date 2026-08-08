@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Plus } from 'lucide-react'
 import Reveal from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
-import InteractiveCard from './ui/InteractiveCard'
 import { faq } from '../data/content'
 
 export default function FAQ() {
@@ -19,7 +18,7 @@ export default function FAQ() {
             const isOpen = open === i
             return (
               <Reveal key={i} i={Math.min(i, 3)}>
-                <InteractiveCard tilt={3} className="card overflow-hidden">
+                <div className="card overflow-hidden">
                   <button
                     onClick={() => setOpen(isOpen ? -1 : i)}
                     className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
@@ -29,7 +28,7 @@ export default function FAQ() {
                     <motion.span
                       animate={{ rotate: isOpen ? 45 : 0 }}
                       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                      className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-accent-soft transition-colors hover:border-accent/40"
+                      className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-accent-soft"
                     >
                       <Plus size={16} />
                     </motion.span>
@@ -47,7 +46,7 @@ export default function FAQ() {
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </InteractiveCard>
+                </div>
               </Reveal>
             )
           })}

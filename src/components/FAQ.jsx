@@ -11,7 +11,7 @@ export default function FAQ() {
   return (
     <section id="faq" className="relative z-10 scroll-mt-24 py-24 sm:py-32">
       <div className="container-px">
-        <SectionHeading index="08" eyebrow="FAQ" title="Questions, answered" />
+        <SectionHeading index="07" eyebrow="FAQ" title="Questions, answered" />
 
         <div className="mx-auto max-w-3xl space-y-3">
           {faq.map((item, i) => {

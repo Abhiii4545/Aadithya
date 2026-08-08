@@ -1,14 +1,10 @@
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Check, ArrowUpRight, Sparkles } from 'lucide-react'
+import { Check, ArrowUpRight } from 'lucide-react'
+import { motion } from 'framer-motion'
 import Reveal from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
-import InteractiveCard from './ui/InteractiveCard'
 import { pricing } from '../data/content'
 
 export default function Pricing() {
-  const [hovered, setHovered] = useState(null)
-
   return (
     <section id="pricing" className="relative z-10 scroll-mt-24 py-24 sm:py-32">
       <div className="container-px">
@@ -16,74 +12,70 @@ export default function Pricing() {
           index="05"
           eyebrow="Engagement"
           title="Simple, flexible ways to work together"
-          intro="Pick the shape that fits your project. Rates are shared on request — reach out and I'll tailor a quote to your scope."
+          intro="Pick the shape that fits your project. Rates are shared on request — reach out and I’ll tailor a quote to your scope."
         />
 
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className="grid items-stretch gap-5 lg:grid-cols-3">
           {pricing.map((p, i) => (
             <Reveal key={p.name} i={i % 3}>
-              <InteractiveCard
-                className={`card group relative flex h-full flex-col p-7 sm:p-8 transition-all duration-500 ${
-                  p.highlight ? 'ring-2 ring-accent/50' : ''
-                } ${hovered !== null && hovered !== i ? 'opacity-60 scale-[0.97]' : ''}`}
-                tilt={5}
+              <div
+                className={`card group relative flex h-full flex-col overflow-hidden p-7 transition-all duration-300 hover:-translate-y-2 sm:p-8 ${
+                  p.highlight ? 'ring-2 ring-accent/50 lg:-translate-y-3 lg:hover:-translate-y-4' : ''
+                }`}
               >
-                <motion.div
-                  onHoverStart={() => setHovered(i)}
-                  onHoverEnd={() => setHovered(null)}
-                  className="flex h-full flex-col"
-                >
-                  {p.highlight && (
-                    <motion.span
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="absolute -top-3 left-7 inline-flex items-center gap-1 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white shadow-lg shadow-accent/30"
-                    >
-                      <Sparkles size={11} /> Most popular
-                    </motion.span>
-                  )}
+                {/* highlight glow */}
+                {p.highlight && (
+                  <div
+                    className="pointer-events-none absolute inset-0 opacity-70"
+                    style={{ background: 'radial-gradient(360px circle at 50% 0%, rgba(234,179,8,0.16), transparent 65%)' }}
+                  />
+                )}
+                {/* hover accent bar */}
+                <span className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-accent to-accent-alt transition-transform duration-500 ease-out group-hover:scale-x-100" />
+
+                {p.highlight && (
+                  <span className="absolute -top-3 left-7 inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white shadow-lg shadow-accent/30">
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/70" />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
+                    </span>
+                    Most popular
+                  </span>
+                )}
+
+                <div className="relative">
                   <h3 className="font-display text-lg text-ink">{p.name}</h3>
                   <p className="mt-1 text-sm text-ink-soft">{p.tagline}</p>
-
-                  <motion.div
-                    className="mt-5 font-display text-3xl font-semibold text-ink"
-                    whileHover={{ scale: 1.05 }}
-                    transition={{ type: 'spring', stiffness: 300 }}
-                  >
+                  <div className="mt-5 font-display text-3xl font-semibold text-ink transition-colors duration-300 group-hover:text-accent-deep">
                     {p.price}
-                  </motion.div>
+                  </div>
 
                   <ul className="mt-6 space-y-3">
                     {p.features.map((f, j) => (
                       <motion.li
                         key={f}
-                        initial={{ opacity: 0, x: -10 }}
+                        initial={{ opacity: 0, x: -8 }}
                         whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.1 + j * 0.08, duration: 0.35 }}
+                        viewport={{ once: true, margin: '-40px' }}
+                        transition={{ duration: 0.35, delay: j * 0.06 }}
                         className="flex items-center gap-3 text-sm text-ink-soft"
                       >
-                        <motion.span
-                          whileHover={{ scale: 1.3, rotate: 15 }}
-                          className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-accent/15 text-accent-deep"
-                        >
+                        <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-accent/15 text-accent-deep transition-transform duration-200 group-hover:scale-110">
                           <Check size={12} strokeWidth={3} />
-                        </motion.span>
+                        </span>
                         {f}
                       </motion.li>
                     ))}
                   </ul>
+                </div>
 
-                  <motion.a
-                    href="#contact"
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.97 }}
-                    className={`mt-8 ${p.highlight ? 'btn-primary' : 'btn-ghost'} w-full`}
-                  >
-                    {p.cta} <ArrowUpRight size={16} />
-                  </motion.a>
-                </motion.div>
-              </InteractiveCard>
+                <a
+                  href="#contact"
+                  className={`relative mt-8 w-full ${p.highlight ? 'btn-primary' : 'btn-ghost'}`}
+                >
+                  {p.cta} <ArrowUpRight size={16} />
+                </a>
+              </div>
             </Reveal>
           ))}
         </div>

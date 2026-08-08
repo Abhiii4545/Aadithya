@@ -14,7 +14,6 @@ import Skills from './components/Skills'
 import Services from './components/Services'
 import Pricing from './components/Pricing'
 import Experience from './components/Experience'
-import Testimonials from './components/Testimonials'
 import FAQ from './components/FAQ'
 import Contact from './components/Contact'
 
@@ -38,7 +37,6 @@ export default function App() {
         <Services />
         <Pricing />
         <Experience />
-        <Testimonials />
         <FAQ />
         <LoopBanner items={['Let’s build something', 'Get in touch']} href="#contact" reverse />
         <Contact />

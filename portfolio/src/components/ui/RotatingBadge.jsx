@@ -22,7 +22,7 @@ export default function RotatingBadge({ text = 'OPEN TO WORK • AVAILABLE 2026 
         </text>
       </svg>
       <div className="absolute inset-0 grid place-items-center">
-        <span className="grid h-11 w-11 place-items-center rounded-full border border-line bg-bg/70 text-accent-soft backdrop-blur-sm">
+        <span className="grid h-11 w-11 place-items-center rounded-full border border-line bg-bg/85 text-accent-soft">
           <ArrowDown size={18} />
         </span>
       </div>

@@ -4,27 +4,27 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Light & smooth: warm off-white base, golden-yellow accents.
+        // Token colours are CSS-variable driven so a scope (e.g. `.og`)
+        // can re-theme the whole palette. Values live in index.css.
         bg: {
-          DEFAULT: '#faf7ef',
-          soft: '#f3eee1',
-          card: '#ffffff',
-          elevated: '#ffffff',
+          DEFAULT: 'rgb(var(--c-bg) / <alpha-value>)',
+          soft: 'rgb(var(--c-bg-soft) / <alpha-value>)',
+          card: 'rgb(var(--c-bg-card) / <alpha-value>)',
+          elevated: 'rgb(var(--c-bg-elevated) / <alpha-value>)',
         },
-        line: 'rgba(66,52,18,0.10)',
+        line: 'var(--c-line)',
         ink: {
-          DEFAULT: '#211d15',
-          soft: '#6a6355',
-          faint: '#9b9484',
+          DEFAULT: 'rgb(var(--c-ink) / <alpha-value>)',
+          soft: 'rgb(var(--c-ink-soft) / <alpha-value>)',
+          faint: 'rgb(var(--c-ink-faint) / <alpha-value>)',
         },
-        // Golden yellow -> amber, with warm-orange as the secondary highlight.
         accent: {
-          DEFAULT: '#eab308',
-          soft: '#a16207',
-          deep: '#854d0e',
-          glow: 'rgba(234,179,8,0.45)',
-          alt: '#ea580c',
-          altdeep: '#9a3412',
+          DEFAULT: 'rgb(var(--c-accent) / <alpha-value>)',
+          soft: 'rgb(var(--c-accent-soft) / <alpha-value>)',
+          deep: 'rgb(var(--c-accent-deep) / <alpha-value>)',
+          glow: 'rgb(var(--c-accent) / 0.45)',
+          alt: 'rgb(var(--c-accent-alt) / <alpha-value>)',
+          altdeep: 'rgb(var(--c-accent-altdeep) / <alpha-value>)',
         },
       },
       fontFamily: {

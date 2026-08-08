@@ -1,13 +1,29 @@
-import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { useState, useEffect } from 'react'
 import { Copy, Check, ArrowUpRight, Github, Linkedin, Mail, Download } from 'lucide-react'
 import Reveal from './ui/Reveal'
+import Magnetic from './ui/Magnetic'
 import { profile, socials } from '../data/content'
 
 const socialIcons = { GitHub: Github, LinkedIn: Linkedin, Email: Mail }
 
 export default function Contact() {
   const [copied, setCopied] = useState(false)
+  const [time, setTime] = useState('')
+
+  useEffect(() => {
+    const tick = () =>
+      setTime(
+        new Intl.DateTimeFormat('en-US', {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+          timeZone: 'Asia/Kolkata',
+        }).format(new Date()),
+      )
+    tick()
+    const id = setInterval(tick, 1000 * 15)
+    return () => clearInterval(id)
+  }, [])
 
   const copyEmail = async () => {
     try {
@@ -22,18 +38,24 @@ export default function Contact() {
   return (
     <footer id="contact" className="relative z-10 scroll-mt-24 pt-24 sm:pt-32">
       <div className="container-px">
-        <div className="relative overflow-hidden rounded-[2rem] border border-white/60 bg-bg-card/55 px-6 py-16 text-center shadow-[0_20px_60px_-30px_rgba(66,52,18,0.25)] backdrop-blur-xl backdrop-saturate-150 sm:px-12 sm:py-24">
+        <div className="relative overflow-hidden rounded-[2rem] border border-white/60 bg-bg-card/90 px-6 py-16 text-center shadow-[0_20px_60px_-30px_rgba(66,52,18,0.25)] sm:px-12 sm:py-24">
           <div
-            className="pointer-events-none absolute inset-0 opacity-70"
-            style={{ background: 'radial-gradient(700px circle at 50% 0%, rgba(234,179,8,0.16), transparent 60%)' }}
+            className="pointer-events-none absolute inset-0 opacity-80"
+            style={{ background: 'radial-gradient(700px circle at 50% 0%, rgba(234,179,8,0.18), transparent 60%)' }}
           />
+          <div
+            className="pointer-events-none absolute -bottom-24 left-1/2 h-72 w-[38rem] -translate-x-1/2 rounded-full opacity-50 blur-[100px] animate-pulse-glow"
+            style={{ background: 'radial-gradient(closest-side, rgba(249,115,22,0.35), transparent)' }}
+          />
+
           <div className="relative">
-            <Reveal className="eyebrow mx-auto mb-6 w-fit">
+            {/* live status */}
+            <Reveal className="mx-auto mb-6 flex w-fit items-center gap-2 rounded-full border border-white/60 bg-bg-card/85 px-4 py-1.5 text-xs text-ink-soft">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
-              Available for opportunities
+              Available · <span className="tabular-nums text-ink">{time}</span> in India
             </Reveal>
 
             <Reveal i={1} as="h2" className="display mx-auto max-w-3xl text-4xl text-ink sm:text-5xl md:text-6xl">
@@ -45,39 +67,47 @@ export default function Contact() {
             </Reveal>
 
             <Reveal i={3} className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <a href={`mailto:${profile.email}`} className="btn-primary">
-                {profile.email} <ArrowUpRight size={16} />
-              </a>
-              <button onClick={copyEmail} className="btn-ghost">
-                {copied ? (
-                  <>
-                    <Check size={16} className="text-emerald-400" /> Copied!
-                  </>
-                ) : (
-                  <>
-                    <Copy size={16} /> Copy email
-                  </>
-                )}
-              </button>
-              <a href={profile.resumeUrl} download className="btn-ghost">
-                <Download size={16} /> Download CV
-              </a>
+              <Magnetic strength={0.35}>
+                <a href={`mailto:${profile.email}`} className="btn-primary" data-cursor="Email me">
+                  {profile.email} <ArrowUpRight size={16} />
+                </a>
+              </Magnetic>
+              <Magnetic strength={0.35}>
+                <button onClick={copyEmail} className="btn-ghost">
+                  {copied ? (
+                    <>
+                      <Check size={16} className="text-emerald-500" /> Copied!
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={16} /> Copy email
+                    </>
+                  )}
+                </button>
+              </Magnetic>
+              <Magnetic strength={0.35}>
+                <a href={profile.resumeUrl} download className="btn-ghost">
+                  <Download size={16} /> Download CV
+                </a>
+              </Magnetic>
             </Reveal>
 
             <Reveal i={4} className="mt-8 flex items-center justify-center gap-2">
               {socials.map((s) => {
                 const Icon = socialIcons[s.label] || ArrowUpRight
                 return (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={s.label}
-                    className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink-soft transition-colors hover:border-accent/40 hover:text-ink"
-                  >
-                    <Icon size={18} />
-                  </a>
+                  <Magnetic key={s.label} strength={0.4}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={s.label}
+                      data-cursor={s.label}
+                      className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink-soft transition-all duration-200 hover:scale-110 hover:border-accent/40 hover:text-accent-deep"
+                    >
+                      <Icon size={18} />
+                    </a>
+                  </Magnetic>
                 )
               })}
             </Reveal>
@@ -95,7 +125,7 @@ export default function Contact() {
             </span>
           </div>
           <div className="flex items-center gap-5 text-sm text-ink-faint">
-            <span>Designed & built from scratch</span>
+            <span>Designed &amp; built from scratch</span>
             <a href="#top" className="link-underline text-ink-soft hover:text-ink">
               Back to top ↑
             </a>
